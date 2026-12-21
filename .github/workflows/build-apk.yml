@@ -13,6 +13,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          unzip -o lari-liar.zip -d project
+          cd project
+          if [ ! -f package.json ]; then
+            SUB=$(find . -maxdepth 2 -name package.json -exec dirname {} \; | head -n 1)
+            cp -r "$SUB"/. .
+          fi
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -25,11 +34,13 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies & Build web
+        working-directory: project
         run: |
           npm install
           npm run build
 
       - name: Setup Capacitor Android
+        working-directory: project
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Lari Liar" "com.far.lariliar" --web-dir dist
@@ -37,8 +48,8 @@ jobs:
           npx cap sync
 
       - name: Build Debug APK
+        working-directory: project/android
         run: |
-          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -46,4 +57,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Lari-Liar-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: project/android/app/build/outputs/apk/debug/app-debug.apk
