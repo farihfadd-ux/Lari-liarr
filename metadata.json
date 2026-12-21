@@ -1,0 +1,6 @@
+{
+  "name": "Lari Liar",
+  "description": "A 3D endless street-racing running game set on a warm sodium-lit Indonesian night street.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
